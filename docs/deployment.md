@@ -63,6 +63,7 @@ npm run build
 ```bash
 OPENAI_API_KEY=你的OpenAI_API_Key
 OPENAI_MODEL=gpt-4o-mini
+OPENAI_BASE_URL=
 ```
 
 3. 如果没有配置 `OPENAI_API_KEY`，项目会自动返回 mock 示例内容，不会导致页面报错。
@@ -73,6 +74,7 @@ OPENAI_MODEL=gpt-4o-mini
 | --- | --- | --- | --- |
 | `OPENAI_API_KEY` | 否 | 无 | OpenAI API Key。未配置时使用 mock 输出。 |
 | `OPENAI_MODEL` | 否 | `gpt-4o-mini` | 服务端生成文档时使用的模型。 |
+| `OPENAI_BASE_URL` | 否 | 无 | 兼容 OpenAI 格式的第三方接口地址。使用官方 OpenAI 时留空。 |
 
 ## Vercel 兼容性检查
 

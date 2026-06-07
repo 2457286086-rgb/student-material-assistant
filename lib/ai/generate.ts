@@ -11,7 +11,10 @@ type GenerateInput = {
 };
 
 async function callOpenAI(apiKey: string, messages: Array<{ role: "system" | "user"; content: string }>) {
-  const client = new OpenAI({ apiKey });
+  const client = new OpenAI({
+    apiKey,
+    baseURL: process.env.OPENAI_BASE_URL || undefined
+  });
   const response = await client.chat.completions.create({
     model: process.env.OPENAI_MODEL || "gpt-4o-mini",
     temperature: 0.35,
