@@ -130,7 +130,7 @@ export const tools: ToolDefinition[] = [
       "项目经历尽量写清楚你做了什么、用了什么方法、有什么结果。",
       "生成后建议结合真实数据再微调，避免夸大。"
     ],
-    outputSections: ["简历亮点", "自我介绍", "项目润色版", "岗位匹配建议", "可直接复制版本"],
+    outputSections: ["简历亮点", "自我介绍", "优化版经历", "岗位匹配建议", "面试表达建议", "可直接复制版本"],
     schema: toolSchemas["resume-optimize"]
   }
 ];

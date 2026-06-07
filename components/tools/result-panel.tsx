@@ -45,16 +45,19 @@ export function ResultPanel({ content, isMock, warning, onRetry, isLoading }: Re
 
   return (
     <Card className="shadow-sm">
-      <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
+      <CardHeader className="flex flex-col items-start justify-between gap-3 space-y-0 sm:flex-row">
         <div>
           <CardTitle>生成结果</CardTitle>
+          <div className="mt-2 inline-flex rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700">
+            {isMock ? "演示模式（Mock）" : "真实AI生成"}
+          </div>
           {(isMock || warning) && (
             <p className="mt-2 text-sm leading-6 text-amber-700">
               {warning || "当前未配置 OPENAI_API_KEY，正在展示示例结果。"}
             </p>
           )}
         </div>
-        <div className="flex shrink-0 flex-wrap justify-end gap-2">
+        <div className="flex w-full flex-wrap justify-start gap-2 sm:w-auto sm:justify-end">
           <Button type="button" variant="outline" size="sm" onClick={exportWord}>
             <Download className="h-4 w-4" />
             导出Word

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ClipboardList, Clock, Copy, FileText, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, ClipboardList, Clock, Copy, FileText, ShieldAlert, Sparkles } from "lucide-react";
 import { tools } from "@/lib/tools/definitions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,6 +41,12 @@ export function HomePage() {
               <Button asChild variant="outline" className="w-full sm:w-auto">
                 <Link href="#tools">查看工具</Link>
               </Button>
+            </div>
+            <div className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+              <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" />
+              <p>
+                生成内容请结合真实经历修改后再提交。请勿输入身份证号、手机号、银行卡号、密码等敏感信息。
+              </p>
             </div>
           </div>
 

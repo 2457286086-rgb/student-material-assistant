@@ -1,3 +1,4 @@
+import OpenAI from "openai";
 import { getPromptConfig } from "@/lib/prompts/prompt-config";
 import { buildSystemPrompt, buildUserPrompt } from "@/lib/prompts/render";
 import { buildCompletionPrompt, repairOutput, validateOutput } from "@/lib/prompts/validate";
@@ -9,34 +10,16 @@ type GenerateInput = {
   userStyle?: string;
 };
 
-type OpenAIResponse = {
-  choices?: Array<{
-    message?: {
-      content?: string;
-    };
-  }>;
-};
-
 async function callOpenAI(apiKey: string, messages: Array<{ role: "system" | "user"; content: string }>) {
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`
-    },
-    body: JSON.stringify({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-      temperature: 0.45,
-      messages
-    })
+  const client = new OpenAI({ apiKey });
+  const response = await client.chat.completions.create({
+    model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+    temperature: 0.35,
+    max_tokens: 2200,
+    messages
   });
 
-  if (!response.ok) {
-    throw new Error("OpenAI request failed");
-  }
-
-  const data = (await response.json()) as OpenAIResponse;
-  return data.choices?.[0]?.message?.content ?? "";
+  return response.choices[0]?.message?.content ?? "";
 }
 
 function normalizeMarkdown(content: string) {
@@ -64,6 +47,7 @@ export async function generateDocument({ toolId, values, userStyle }: GenerateIn
   const apiKey = process.env.OPENAI_API_KEY;
 
   if (!apiKey) {
+    console.log(JSON.stringify({ event: "generate", docType: tool.id, success: true, isMock: true, time: new Date().toISOString() }));
     return {
       content: fallback,
       isMock: true
@@ -95,11 +79,13 @@ export async function generateDocument({ toolId, values, userStyle }: GenerateIn
       }
     }
 
+    console.log(JSON.stringify({ event: "generate", docType: tool.id, success: true, isMock: false, time: new Date().toISOString() }));
     return {
       content: repairOutput(tool.id, finalContent || fallback, values),
       isMock: false
     };
   } catch {
+    console.log(JSON.stringify({ event: "generate", docType: tool.id, success: false, isMock: true, time: new Date().toISOString() }));
     return {
       content: fallback,
       isMock: true,
